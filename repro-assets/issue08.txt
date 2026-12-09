@@ -1,0 +1,10 @@
+$ java -cp <shenyu-classes>:<deps> P08AlertNpeAndCause
+
+body parsed from {"code":0,"msg":"ok"} : errCode=null
+evaluating the strategy expression: responseEntity.getBody().getErrCode() == 0
+  -> THROWS java.lang.NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because the return value of "org.apache.shenyu.alert.strategy.CommonRobotNotifyResp.getErrCode()" is null
+
+AlertNoticeException message = [DingTalk Notify Error] Cannot invoke "java.lang.Integer.intValue()" because the return value of "org.apache.shenyu.alert.strategy.CommonRobotNotifyResp.getErrCode()" is null
+AlertNoticeException cause   = null
+admin log line               = DispatchTask sendNoticeMsg error, message: [DingTalk Notify Error] Cannot invoke "java.lang.Integer.intValue()" because the return value of "org.apache.shenyu.alert.strategy.CommonRobotNotifyResp.getErrCode()" is null
+stack trace available        = only wrapper frames

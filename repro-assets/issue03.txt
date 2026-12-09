@@ -1,0 +1,12 @@
+$ java -cp <shenyu-classes>:<deps> P03AdminProbeGuard
+
+--- UpstreamCheckUtils.checkUrl (shenyu-common) ---
+checkUrl("127.0.0.1:notaport"    ) THROWS java.lang.NumberFormatException: For input string: "notaport"
+checkUrl("HTTP://127.0.0.1:8080" ) THROWS java.lang.NumberFormatException: For input string: "//127.0.0.1"
+checkUrl("[::1]:8080"            ) THROWS java.lang.NumberFormatException: For input string: "1]"
+
+--- gateway call site: UpstreamCheckTask#check (guarded) ---
+result = UpstreamWithSelectorId, still healthy = false
+
+--- admin call site: UpstreamCheckService#checkAndSubmit (no guard) ---
+checkAndSubmit THROWS java.lang.NumberFormatException: For input string: "notaport"  <-- escapes into the registration request

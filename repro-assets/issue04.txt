@@ -1,0 +1,9 @@
+$ java -cp <shenyu-classes>:<deps> P04SdkHeaderValues
+
+processor = RequestHeaderParameterProcessor
+@RequestHeader arg=Long 42              -> headers={}
+@RequestHeader arg="fast" (control)     -> headers={X-Mode=[fast]}
+@RequestHeader arg=List[read, write]    -> headers={}
+
+control: the same value types are supported for @RequestParam (buildQuery)
+@RequestParam  arg=Integer 42           -> url=http://gateway:9195/demo?page=42

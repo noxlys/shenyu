@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin:0; width:1180px; background:#0d1117; color:#e6edf3;
+  font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+.card { padding:26px 30px 22px; }
+.top { display:flex; align-items:center; gap:12px; font-size:13px; color:#8b949e; letter-spacing:.04em; text-transform:uppercase; }
+.badge { background:#1f6feb22; color:#79c0ff; border:1px solid #1f6feb66; border-radius:999px; padding:3px 10px; font-size:12px; letter-spacing:.02em; text-transform:none; }
+.badge.high { background:#f8514922; color:#ff7b72; border-color:#f8514966; }
+.badge.medium { background:#d2992222; color:#e3b341; border-color:#d2992266; }
+.badge.low { background:#3fb95022; color:#56d364; border-color:#3fb95066; }
+h1 { font-size:25px; line-height:1.28; margin:12px 0 6px; font-weight:650; letter-spacing:-.01em; }
+.src { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:#7d8590;
+  background:#161b22; border:1px solid #21262d; border-radius:6px; padding:6px 9px; display:inline-block; margin-bottom:14px; }
+.metrics { display:flex; gap:12px; margin:0 0 16px; }
+.metric { flex:1; background:#161b22; border:1px solid #21262d; border-radius:8px; padding:10px 12px; }
+.metric b { display:block; font-size:20px; font-weight:650; color:#e6edf3; font-family:ui-monospace,Menlo,monospace; }
+.metric span { display:block; font-size:11.5px; color:#8b949e; margin-top:3px; line-height:1.35; }
+.term { background:#010409; border:1px solid #21262d; border-radius:8px; overflow:hidden; }
+.term .bar { background:#161b22; border-bottom:1px solid #21262d; padding:7px 12px; font-size:11.5px; color:#8b949e;
+  font-family:ui-monospace,Menlo,monospace; }
+.term pre { margin:0; padding:13px 15px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.4px; line-height:1.5; color:#c9d1d9; white-space:pre-wrap; word-break:break-word; }
+.term pre .p { color:#56d364; }
+.term pre .e { color:#ff7b72; }
+.term pre .g { color:#79c0ff; }
+.foot { margin-top:13px; font-size:11.5px; color:#6e7681; font-family:ui-monospace,Menlo,monospace; }
+</style></head><body><div class="card">
+<div class="top"><span>Repro 02 / 10</span><span class="badge high">HIGH · availability</span></div>
+<h1>Mutually recursive OpenAPI $ref crashes import with StackOverflowError</h1>
+<div class="src">shenyu-admin/src/main/java/org/apache/shenyu/admin/service/manager/impl/SwaggerDocParser.java:294-337</div>
+<div class="metrics"><div class="metric"><b>1024</b><span>frames in the SOE trace (JVM cap)</span></div><div class="metric"><b>6-13 ms</b><span>time to crash</span></div><div class="metric"><b>2/2</b><span>spec dialects affected (OpenAPI 3, Swagger 2)</span></div></div>
+<div class="term"><div class="bar">$ P02SwaggerCyclicRef</div><pre>control: self reference A -&gt; A                 -&gt; OK   (191 ms)
+control: plain tree A -&gt; B (no cycle)          -&gt; OK   (0 ms)
+defect:  mutual cycle A -&gt; B -&gt; A (OpenAPI 3)  -&gt; java.lang.<span class="e">StackOverflowError</span> (13 ms, 1024 frames in trace, fatal Error, not caught by catch(Exception))
+defect:  mutual cycle A -&gt; B -&gt; A (Swagger 2)  -&gt; java.lang.<span class="e">StackOverflowError</span> (6 ms, 1024 frames in trace, fatal Error, not caught by catch(Exception))</pre></div>
+<div class="foot">apache/shenyu @ 57599e531 (upstream/master) · JDK 21.0.13 · macOS 15 · sources recompiled from the commit under test</div>
+</div><script>document.title="H="+Math.ceil(document.querySelector(".card").getBoundingClientRect().height);</script></body></html>

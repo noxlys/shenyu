@@ -1,0 +1,6 @@
+$ java -cp <shenyu-classes>:<deps> P02SwaggerCyclicRef
+
+control: self reference A -> A                 -> OK   (191 ms)
+control: plain tree A -> B (no cycle)          -> OK   (0 ms)
+defect:  mutual cycle A -> B -> A (OpenAPI 3)  -> java.lang.StackOverflowError (13 ms, 1024 frames in trace, fatal Error, not caught by catch(Exception))
+defect:  mutual cycle A -> B -> A (Swagger 2)  -> java.lang.StackOverflowError (6 ms, 1024 frames in trace, fatal Error, not caught by catch(Exception))

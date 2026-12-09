@@ -1,0 +1,5 @@
+$ java -cp <shenyu-classes>:<deps> P11ModifyResponseNullType
+
+rule.handle = {"addBodyKeys":[{"path":"$.extra","type":"string","value":"v"}]}
+contentType=null       body="not-a-json-body"  -> THROWS org.apache.shenyu.common.exception.ShenyuException: response modify failure. Invalid put operation. $ is not a map
+contentType=text/plain body="not-a-json-body"  -> response written

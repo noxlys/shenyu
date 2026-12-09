@@ -1,0 +1,9 @@
+$ java -cp <shenyu-classes>:<deps> P10LoggingContentLength
+
+Content-Length="1234"   -> logged, responseContentLength=1234
+Content-Length="12x"    -> THROWS java.lang.NumberFormatException: For input string: "12x"  (log entry lost)
+Content-Length="-"      -> THROWS java.lang.NumberFormatException: For input string: "-"  (log entry lost)
+Content-Length="10, 20" -> THROWS java.lang.NumberFormatException: For input string: "10, 20"  (log entry lost)
+
+Reactor signal behaviour (same shape as appendResponse#doFinally):
+  doFinally raised + swallowed: blockLast() returned normally, no error to the caller

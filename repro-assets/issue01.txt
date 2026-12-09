@@ -1,0 +1,11 @@
+$ java -cp <shenyu-classes>:<deps> P01AppAuthHttpSync
+
+snapshot#1 (t=1000) rows   : [kept-key, revoked-key]
+snapshot#2 (t=2000) rows   : [kept-key]          <- revoked-key deleted in admin
+containsKey(revoked) @t1   : true
+containsKey(revoked) @t2   : true              <- expected false
+onSubscribe  callbacks     : 3
+unSubscribe  callbacks     : 0              <- expected 1
+sign cache size            : 2
+secret still usable        : revoked-secret
+VERDICT                    : REVOKED CREDENTIAL REMAINS ACTIVE

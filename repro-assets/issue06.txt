@@ -1,0 +1,10 @@
+$ java -cp <shenyu-classes>:<deps> P06McpRemoveToolBlock
+
+sharedServerMap key        = /mcp -> mocked McpAsyncServer whose publisher never completes
+after 8005 ms: removeTool returned? false
+sync thread state          = WAITING
+blocked at                 = java.util.concurrent.locks.LockSupport.park:221
+control addTool bounded    = returned after 10709 ms (timeout 10s), thread alive=true
+removeTool returned
+after interrupt            = thread alive=false, state=TERMINATED
+VERDICT                    = removeTool has no timeout; the data-sync thread stays parked

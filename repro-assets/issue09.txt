@@ -1,0 +1,19 @@
+$ java -cp <shenyu-classes>:<deps> P09SignCompare
+
+verifySign uses            = Objects.equals(sign, signParameters.getSignature())
+expected length            = 64 chars
+
+A. real verifySign(...) via reflection (ns/op, median of 7)
+   mismatch at index 0   =      6.7 ns/op
+   mismatch at index 63  =      7.2 ns/op
+   ratio (late/early)    =     1.08x
+
+B. raw comparison of the same two candidates (ns/op, median of 7)
+   String.equals  index 0 =      0.5 ns/op
+   String.equals  index63 =      2.3 ns/op
+   ratio                 =     4.42x   <- full prefix compared before returning false
+   MessageDigest.isEqual 0=     24.4 ns/op
+   MessageDigest.isEqual63=     24.3 ns/op
+   ratio                 =     1.00x   <- constant time (in-repo pattern, StickySessionAffinity)
+
+VERDICT = verification cost depends on how many leading characters match

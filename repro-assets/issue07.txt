@@ -1,0 +1,6 @@
+$ java -cp <shenyu-classes>:<deps> P07ContextPathBoundary
+
+rule.handle = {"contextPath":"/api"}
+requestPath=/api/users     realUrl="/users"     upstream=http://127.0.0.1:8080/users
+requestPath=/apiary/users  realUrl="ary/users"  upstream=THROWS InvalidUrlException: Bad authority
+requestPath=/apiv2/users   realUrl="v2/users"   upstream=THROWS InvalidUrlException: Bad authority
