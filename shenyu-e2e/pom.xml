@@ -57,7 +57,7 @@
         <maven-checkstyle-plugin.version>3.4.0</maven-checkstyle-plugin.version>
         <guava.version>32.0.0-jre</guava.version>
         <commons-collection.verion>4.4</commons-collection.verion>
-        <websocket.version>1.5.1</websocket.version>
+        <websocket.version>1.6.0</websocket.version>
         <kafka-clients.version>3.9.1</kafka-clients.version>
     </properties>
 
