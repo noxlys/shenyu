@@ -36,7 +36,7 @@
     </modules>
 
     <properties>
-        <shenyu-sdk.version>${project.version}</shenyu-sdk.version>
+        <shenyu-sdk.version>2.7.2</shenyu-sdk.version>
     </properties>
 
     <dependencyManagement>
